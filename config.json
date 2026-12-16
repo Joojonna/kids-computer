@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updated": "2026-12-15T15:00:00+09:00",
+  "settings": {
+    "dailyMinutes": 30,
+    "allowStart": "08:00",
+    "allowEnd": "20:00"
+  },
+  "kids": [
+    { "age": 7, "skin": "beepo" },
+    { "age": 4, "skin": "mongle" }
+  ],
+  "videos": [],
+  "skins": [],
+  "pinReset": null
+}

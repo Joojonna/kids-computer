@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>우리아이 컴퓨터 관리 페이지</title>
+<style>
+:root{color-scheme:light;--bg:#F3F5F9;--card:#fff;--ink:#1d2433;--quiet:#5d6678;--line:#e3e7ef;--accent:#2F6FED;--ok:#1f9d55;--err:#d93025}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid #cfd5e1;border-radius:10px;background:#fff;padding:0 12px;height:44px;width:100%}
+textarea{height:auto;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(47,111,237,.35);outline-offset:1px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--quiet);flex:1;min-width:160px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:10;background:var(--accent);color:#fff}
+.bar-in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar h1{font-size:20px;flex:1;min-width:220px}
+.chip{font-size:13px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.chip.on{background:#fff;color:var(--ok);font-weight:700}
+.send{background:#fff;color:var(--accent);font-weight:700;height:44px;padding:0 20px;border-radius:12px}
+.send[disabled]{opacity:.55;cursor:default}
+.dirty-note{font-size:13px;opacity:.9}
+main{max-width:1000px;margin:0 auto;padding:20px 20px 80px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.card h2{font-size:19px;margin-bottom:4px}
+.note{font-size:14px;color:var(--quiet);margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.btn{height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;white-space:nowrap}
+.btn.light{background:#e8edf7;color:var(--ink)}
+.btn.danger{background:#fde7e7;color:var(--err)}
+.btn[disabled]{opacity:.5;cursor:default}
+.locked{position:relative}
+.locked .lock-msg{display:none}
+.locked.off>*:not(h2):not(.lock-msg){opacity:.35;pointer-events:none}
+.locked.off .lock-msg{display:block;font-size:14px;color:var(--quiet);background:#f6f7fb;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.addr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.addr code{font-size:15px;background:#f1f4fa;padding:6px 10px;border-radius:8px;word-break:break-all}
+#qr{width:132px;height:132px}
+#qr img,#qr canvas{width:132px!important;height:132px!important}
+.kid{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.kid:first-of-type{border-top:0}
+.kid b{min-width:56px;padding-bottom:10px}
+.vrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.vrow img{width:96px;height:54px;object-fit:cover;border-radius:6px;background:#eee;flex:none}
+.vrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.skin{border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1px solid rgba(0,0,0,.06)}
+.skin .pv{width:110px;height:110px}.skin .pv img{width:100%;height:100%;object-fit:contain}
+.skin .moods{display:flex;gap:6px}.skin .moods img{width:40px;height:40px;object-fit:contain}
+.skin b{font-size:17px}.skin small{color:#4a5263}
+.form{border:2px dashed #cdd5e4;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cfd5e1}
+.sw button.on{box-shadow:0 0 0 3px var(--ink)}
+.sw input{width:120px;flex:none}
+.mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mood{position:relative;aspect-ratio:1/1;border:2px dashed #c3cbdb;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px;cursor:pointer;overflow:hidden;min-width:0;color:var(--ink)}
+.mood img{position:absolute;top:6%;left:10%;width:80%;height:64%;object-fit:contain}
+.mood .plus{position:absolute;top:30%;font-size:36px;color:#9aa3b5}
+.mood strong{font-size:15px}.mood small{font-size:12px;color:var(--quiet)}
+.mood input{position:absolute;opacity:0;width:1px;height:1px}
+@media (max-width:640px){.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.busy{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;display:none;z-index:30;max-width:92vw;text-align:center}
+.busy.show{display:block}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);padding:12px 20px;border-radius:12px;font-size:15px;z-index:31;display:none;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.toast.show{display:block}.toast.ok{background:#e7f6ee;color:#14663a}.toast.err{background:#fde7e7;color:#a8231b}.toast.info{background:#fff;color:var(--ink)}
+ol.steps{padding-left:20px;font-size:14px;color:var(--quiet);margin-bottom:14px}
+ol.steps li{margin:2px 0}
+a{color:var(--accent)}
+</style>
+
+<div class="bar"><div class="bar-in"><h1>우리아이 컴퓨터 관리 페이지</h1><span class="chip" id="connChip">연결 안 됨</span><span class="dirty-note" id="dirtyNote"></span><button class="send" id="sendBtn" disabled>아이패드로 보내기</button></div></div>
+
+<main>
+<section class="card" id="secConn">
+  <h2>① GitHub 연결</h2>
+  <p class="note">이 PC에서 처음 한 번만 하면 돼요. 토큰은 이 브라우저에만 저장되고, 저장소나 앱에는 들어가지 않아요.</p>
+  <ol class="steps">
+    <li>GitHub에서 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기</a>를 열어요.</li>
+    <li>Repository access는 <b>Only select repositories</b>로 하고 이 앱의 저장소만 골라요.</li>
+    <li>Permissions의 Repository permissions에서 <b>Contents</b>를 <b>Read and write</b>로 바꾸고 토큰을 만들어 복사해요.</li>
+  </ol>
+  <div class="row">
+    <label>GitHub 아이디<input id="owner" autocomplete="off" spellcheck="false" placeholder="예: kimkb"></label>
+    <label>저장소 이름<input id="repo" autocomplete="off" spellcheck="false" placeholder="kids-computer"></label>
+    <label>토큰<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_로 시작해요"></label>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="connectBtn">연결하기</button><button class="btn light" id="forgetBtn">이 PC에서 토큰 지우기</button></div>
+  <div class="addr" id="addrBox" hidden><div id="qr"></div><div><div class="note" style="margin:0 0 6px">아이패드에서 열 주소 (아이패드 카메라로 QR을 비춰도 돼요)</div><code id="appUrl"></code></div></div>
+</section>
+
+<section class="card locked off" id="secKids"><h2>② 아이 설정</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+  <p class="note">첫째, 둘째 순서대로 나이(한국 나이)와 캐릭터를 정해요. 아이 이름은 공개 저장소에 올라가지 않도록 아이패드 부모 모드에서만 넣어요.</p>
+  <div id="kidsBox"></div><button class="btn light" id="addKidBtn" style="margin-top:12px">+ 아이 추가</button></section>
+
+<section class="card locked off" id="secTime"><h2>③ 놀이 시간</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+  <p class="note">하루에 놀 수 있는 시간과, 앱을 쓸 수 있는 시간대예요. 시작과 끝을 같게 하면 하루 종일 쓸 수 있어요.</p>
+  <div class="row"><label>하루 놀이 시간<select id="daily"></select></label><label>시작<input type="time" id="tStart"></label><label>끝<input type="time" id="tEnd"></label></div></section>
+
+<section class="card locked off" id="secVideo"><h2>④ 영상 목록</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+  <p class="note">유튜브 영상의 공유 주소를 붙여 넣어요. 여기 넣은 영상만 아이 화면에 보여요.</p>
+  <div class="row"><label>유튜브 주소<input id="vUrl" placeholder="https://youtu.be/..."></label><label>아이에게 보일 제목<input id="vTitle" maxlength="20" placeholder="예: 동물 노래"></label><button class="btn" id="vAddBtn">추가</button></div>
+  <div id="vList" style="margin-top:12px"></div></section>
+
+<section class="card locked off" id="secSkin"><h2>⑤ 스킨(캐릭터)</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+  <p class="note">1024×1024 px, 배경이 투명한 PNG를 권장해요. 올리면 640 px로 줄여서 저장해요. 스킨을 올린 뒤 ② 아이 설정에서 그 스킨을 골라 주세요.</p>
+  <div class="skins" id="skinList"></div><div id="skinForm"></div></section>
+
+<section class="card locked off" id="secEtc"><h2>⑥ 기타</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+  <p class="note">아이패드 부모 비밀번호를 잊었을 때 0000으로 되돌려요. 아이패드 앱이 다음에 설정을 받을 때 적용되니, 적용되면 바로 새 비밀번호로 바꿔 주세요.</p>
+  <button class="btn danger" id="pinResetBtn">아이패드 비밀번호 0000으로 초기화</button></section>
+</main>
+<div class="busy" id="busy"></div><div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){ return document.getElementById(i); };
+var LS='kidpc.admin.v1';
+function loadConn(){ try{ return JSON.parse(localStorage.getItem(LS))||{}; }catch(e){ return {}; } }
+function storeConn(){ try{ localStorage.setItem(LS,JSON.stringify(conn)); }catch(e){} }
+var conn=loadConn();
+(function(){ var m=location.hostname.match(/^([A-Za-z0-9-]+)\.github\.io$/); var seg=location.pathname.split('/').filter(Boolean);
+  if(m&&!conn.owner) conn.owner=m[1]; if(m&&seg.length>1&&!conn.repo) conn.repo=seg[0]; if(!conn.repo) conn.repo='kids-computer'; })();
+var cfg=null, connected=false, dirty=false, draft=null, previews={}, confirmKey=null;
+var BUILTIN=[{id:'mongle',name:'몽글이 (기본)'},{id:'beepo',name:'삐뽀 (기본)'}];
+var MOODS=[['idle','기본','켜짐·메인 (꼭 필요)'],['happy','기쁨','정답, 칭찬'],['oops','응원','틀렸을 때'],['sleep','잠','잠금 화면']];
+var MAINS=['#FF9F43','#FF6B6B','#E84A8A','#9B5DE5','#4D7CFE','#2F80ED','#14A3A3','#3DBE6B','#7CB518','#F2A900','#A0673A','#4A4A4A'];
+var BGS=['#FFF4D6','#FFE8E0','#FFE6F0','#F1E8FF','#E6EEFF','#E3F4FF','#DFF7F2','#E5F8E8','#F3F9DC','#FFF9DB','#F5EBDD','#F2F2F2'];
+var ORD=['첫째','둘째','셋째','넷째'];
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hexOk(h){ return /^#[0-9a-fA-F]{6}$/.test(h||''); }
+function b64(str){ return btoa(unescape(encodeURIComponent(str))); }
+function unb64(s){ return decodeURIComponent(escape(atob(String(s).replace(/\s/g,'')))); }
+function p2(n){ return (n<10?'0':'')+n; }
+function isoNow(){ var d=new Date(), o=-d.getTimezoneOffset(), s=o>=0?'+':'-', a=Math.abs(o); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+s+p2(Math.floor(a/60))+':'+p2(a%60); }
+var toastT=null;
+function toast(msg,kind){ var t=$('toast'); t.textContent=msg; t.className='toast show '+(kind||'info'); clearTimeout(toastT); toastT=setTimeout(function(){ t.className='toast'; },kind==='err'?7000:4200); }
+function busy(msg){ var b=$('busy'); if(msg){ b.textContent=msg; b.className='busy show'; } else b.className='busy'; document.querySelectorAll('button').forEach(function(x){ if(msg) x.setAttribute('data-busy','1'); else x.removeAttribute('data-busy'); }); window.__busy=!!msg; }
+
+/* GitHub API */
+function api(path,opt){ opt=opt||{};
+  return fetch('https://api.github.com/repos/'+encodeURIComponent(conn.owner)+'/'+encodeURIComponent(conn.repo)+path,{method:opt.method||'GET',cache:'no-store',
+    headers:{'Authorization':'Bearer '+conn.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:opt.body?JSON.stringify(opt.body):undefined})
+  .then(function(r){ if(r.status===204) return null; return r.json().catch(function(){ return null; }).then(function(j){ if(!r.ok){ var e=new Error((j&&j.message)||('HTTP '+r.status)); e.status=r.status; throw e; } return j; }); }); }
+function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+function getFile(p){ return api('/contents/'+encPath(p)).catch(function(e){ if(e.status===404) return null; throw e; }); }
+function putFile(p,content,msg){ return getFile(p).then(function(ex){ var body={message:msg,content:content}; if(ex&&ex.sha) body.sha=ex.sha; return api('/contents/'+encPath(p),{method:'PUT',body:body}); }); }
+function delFile(p,sha,msg){ return api('/contents/'+encPath(p),{method:'DELETE',body:{message:msg,sha:sha}}); }
+function errMsg(e){ var s=e&&e.status;
+  if(s===401) return '토큰이 틀렸거나 만료됐어요. 토큰을 다시 확인해 주세요.';
+  if(s===403) return '토큰 권한이 부족해요. Contents 권한을 Read and write로 줬는지 확인해 주세요.';
+  if(s===404) return '저장소를 찾지 못했어요. 아이디·저장소 이름과, 토큰을 만들 때 고른 저장소를 확인해 주세요.';
+  if(s===409||s===422) return '저장소가 그 사이에 바뀌었어요. 페이지를 새로고침한 뒤 다시 해 주세요.';
+  if(!s) return '인터넷 연결을 확인해 주세요.'; return '문제가 생겼어요: '+(e.message||s); }
+
+/* 설정 */
+function defaultCfg(){ return {version:0,updated:'',settings:{dailyMinutes:30,allowStart:'08:00',allowEnd:'20:00'},kids:[{age:7,skin:'beepo'},{age:4,skin:'mongle'}],videos:[],skins:[],pinReset:null}; }
+function normalize(){ var d=defaultCfg(); if(!cfg||typeof cfg!=='object') cfg=d;
+  cfg.settings=Object.assign({},d.settings,cfg.settings||{}); if(!Array.isArray(cfg.kids)) cfg.kids=d.kids; if(!Array.isArray(cfg.videos)) cfg.videos=[]; if(!Array.isArray(cfg.skins)) cfg.skins=[]; if(cfg.pinReset===undefined) cfg.pinReset=null; }
+function touch(){ dirty=true; renderBar(); }
+function saveCfg(msg){ var next=JSON.parse(JSON.stringify(cfg)); next.version=(+cfg.version||0)+1; next.updated=isoNow();
+  return putFile('config.json',b64(JSON.stringify(next,null,2)+'\n'),msg||'관리 페이지에서 설정 바꾸기').then(function(){ cfg=next; dirty=false; renderBar(); }); }
+function allSkinOpts(){ return BUILTIN.concat(cfg.skins.map(function(s){ return {id:s.id,name:s.name}; })); }
+function skinName(id){ var a=allSkinOpts(); for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i].name; return id; }
+function imgSrc(p){ return previews[p]||p; }
+
+/* 그리기 */
+function renderBar(){ $('connChip').textContent=connected?'연결됨 · '+conn.owner+'/'+conn.repo:'연결 안 됨'; $('connChip').className='chip'+(connected?' on':'');
+  $('sendBtn').disabled=!connected||!dirty; $('dirtyNote').textContent=connected&&dirty?'바꾼 내용이 아직 아이패드로 안 갔어요':''; }
+function renderConn(){ $('owner').value=conn.owner||''; $('repo').value=conn.repo||''; $('token').value=''; $('token').placeholder=conn.token?'저장된 토큰을 쓰는 중이에요':'github_pat_로 시작해요';
+  var url=conn.owner&&conn.repo?'https://'+conn.owner.toLowerCase()+'.github.io/'+conn.repo+'/':'';
+  $('addrBox').hidden=!url; $('appUrl').textContent=url; var q=$('qr'); q.innerHTML='';
+  if(url&&window.QRCode){ try{ new window.QRCode(q,{text:url,width:132,height:132}); }catch(e){} }
+  ['secKids','secTime','secVideo','secSkin','secEtc'].forEach(function(id){ $(id).classList.toggle('off',!connected); }); renderBar(); }
+function renderKids(){ if(!cfg) return; var opts=allSkinOpts();
+  $('kidsBox').innerHTML=cfg.kids.map(function(k,i){ var ages=''; for(var a=2;a<=10;a++) ages+='<option value="'+a+'"'+(+k.age===a?' selected':'')+'>'+a+'살</option>';
+    return '<div class="kid"><b>'+ORD[i]+'</b><label>나이(한국 나이)<select data-k="age" data-i="'+i+'">'+ages+'</select></label><label>캐릭터<select data-k="skin" data-i="'+i+'">'+
+      opts.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===k.skin?' selected':'')+'>'+esc(o.name)+'</option>'; }).join('')+'</select></label>'+
+      (cfg.kids.length>1?'<button class="btn danger" data-act="kid-del" data-i="'+i+'">빼기</button>':'')+'</div>'; }).join('');
+  $('addKidBtn').hidden=cfg.kids.length>=4; }
+function renderTime(){ if(!cfg) return; var s=cfg.settings, opts=[0,10,15,20,30,40,45,60,90,120];
+  $('daily').innerHTML=opts.map(function(m){ return '<option value="'+m+'"'+(m===+s.dailyMinutes?' selected':'')+'>'+(m?m+'분':'제한 없음')+'</option>'; }).join('');
+  $('tStart').value=s.allowStart; $('tEnd').value=s.allowEnd; }
+function renderVideos(){ if(!cfg) return; $('vList').innerHTML=cfg.videos.length?cfg.videos.map(function(v,i){ return '<div class="vrow"><img alt="" src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg"><span>'+esc(v.title)+'</span><button class="btn light" data-act="v-up" data-i="'+i+'"'+(i?'':' disabled')+'>위로</button><button class="btn danger" data-act="v-del" data-i="'+i+'">'+(confirmKey==='v'+i?'한 번 더 누르면 삭제':'삭제')+'</button></div>'; }).join(''):'<p class="note">아직 영상이 없어요.</p>'; }
+function renderSkins(){ if(!cfg) return;
+  $('skinList').innerHTML=cfg.skins.length?cfg.skins.map(function(s){ var c=s.colors||{}, users=cfg.kids.map(function(k,i){ return k.skin===s.id?ORD[i]:null; }).filter(Boolean);
+    return '<div class="skin" style="background:'+(hexOk(c.bg)?c.bg:'#fff')+'"><div class="pv"><img alt="" src="'+esc(imgSrc(s.images.idle))+'"></div><b>'+esc(s.name)+'</b><small>'+esc(s.age||'')+(users.length?' · '+users.join(', ')+' 사용 중':'')+'</small>'+
+      '<div class="moods">'+['happy','oops','sleep'].map(function(m){ return s.images[m]?'<img alt="" src="'+esc(imgSrc(s.images[m]))+'">':''; }).join('')+'</div>'+
+      '<button class="btn danger" data-act="skin-del" data-id="'+esc(s.id)+'">'+(confirmKey==='s'+s.id?'한 번 더 누르면 삭제':'삭제')+'</button></div>'; }).join(''):'<p class="note">아직 올린 스킨이 없어요. 기본 스킨(몽글이, 삐뽀)은 언제든 쓸 수 있어요.</p>';
+  renderForm(); }
+function renderForm(){ var f=$('skinForm'); if(!draft){ f.innerHTML='<button class="btn" data-act="skin-new">+ 새 스킨 만들기</button>'; return; } var d=draft;
+  f.innerHTML='<div class="form"><div class="row"><label>스킨 이름<input data-d="name" maxlength="12" value="'+esc(d.name)+'" placeholder="예: 콩콩이"></label><label>추천 나이<input data-d="age" maxlength="10" value="'+esc(d.age)+'" placeholder="예: 5~6살"></label></div>'+
+    '<div><div class="note" style="margin-bottom:6px">메인색 (버튼, 강조)</div><div class="sw">'+MAINS.map(function(c){ return '<button style="background:'+c+'" class="'+(c===d.main?'on':'')+'" data-act="d-main" data-c="'+c+'" aria-label="'+c+'"></button>'; }).join('')+'<input data-d="main" value="'+esc(d.main)+'" maxlength="7" aria-label="메인색 HEX"></div></div>'+
+    '<div><div class="note" style="margin-bottom:6px">배경색 (화면 바탕)</div><div class="sw">'+BGS.map(function(c){ return '<button style="background:'+c+'" class="'+(c===d.bg?'on':'')+'" data-act="d-bg" data-c="'+c+'" aria-label="'+c+'"></button>'; }).join('')+'<input data-d="bg" value="'+esc(d.bg)+'" maxlength="7" aria-label="배경색 HEX"></div></div>'+
+    '<div><div class="note" style="margin-bottom:6px">표정 그림 (칸을 눌러 PC에서 고르기)</div><div class="mood-grid">'+MOODS.map(function(m){ var src=d.images[m[0]];
+      return '<label class="mood" style="background:'+esc(d.bg)+'">'+(src?'<img alt="" src="'+src+'">':'<span class="plus">+</span>')+'<strong>'+m[1]+'</strong><small>'+m[2]+'</small><input type="file" accept="image/png,image/jpeg,image/webp" data-mood="'+m[0]+'"></label>'; }).join('')+'</div></div>'+
+    '<label>인사말 (선택, 한 줄에 하나씩. {이름}은 아이 이름으로 바뀌어요)<textarea data-d="greet" rows="3" placeholder="{이름}, 안녕! 오늘은 뭐 하고 놀까?">'+esc(d.greet)+'</textarea></label>'+
+    '<div class="row"><button class="btn" data-act="skin-up">스킨 올리기</button><button class="btn light" data-act="skin-cancel">취소</button></div></div>'; }
+function renderAll(){ renderConn(); renderKids(); renderTime(); renderVideos(); renderSkins(); }
+
+/* 연결 */
+function connect(auto){ conn.owner=$('owner').value.trim()||conn.owner; conn.repo=$('repo').value.trim()||conn.repo; var t=$('token').value.trim(); if(t) conn.token=t;
+  if(!conn.owner||!conn.repo||!conn.token){ if(!auto) toast('GitHub 아이디, 저장소 이름, 토큰을 모두 넣어 주세요.','err'); return; }
+  busy('GitHub에 연결하는 중…');
+  api('').then(function(){ return getFile('config.json'); }).then(function(f){ if(f&&f.content){ cfg=JSON.parse(unb64(f.content)); } else { cfg=defaultCfg(); dirty=true; } normalize();
+    connected=true; storeConn(); busy(null); renderAll(); toast(f?'연결됐어요! 아래에서 설정을 바꾸고 \'아이패드로 보내기\'를 눌러 주세요.':'연결됐어요. 설정 파일이 없어서 새로 만들 준비를 했어요. \'아이패드로 보내기\'를 눌러 주세요.','ok'); })
+  .catch(function(e){ busy(null); connected=false; renderConn(); toast(errMsg(e),'err'); }); }
+function send(){ if(!connected||window.__busy) return; busy('아이패드로 보내는 중…');
+  saveCfg('관리 페이지에서 설정 바꾸기').then(function(){ busy(null); toast('보냈어요! 1~3분 뒤 아이패드 앱을 다시 켜면 바뀌어요.','ok'); }).catch(function(e){ busy(null); toast(errMsg(e),'err'); }); }
+
+/* 그림 줄이기 */
+function readImage(file,max,cb){ var r=new FileReader(); r.onload=function(){ var img=new Image(); img.onload=function(){ try{ var s=Math.min(1,max/Math.max(img.width,img.height)), w=Math.max(1,Math.round(img.width*s)), h=Math.max(1,Math.round(img.height*s));
+  var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/png')); }catch(e){ cb(null); } }; img.onerror=function(){ cb(null); }; img.src=r.result; }; r.onerror=function(){ cb(null); }; r.readAsDataURL(file); }
+
+/* 스킨 올리기·지우기 */
+function uploadSkin(){ var d=draft; if(!d.name.trim()){ toast('스킨 이름을 적어 주세요.','err'); return; } if(!d.images.idle){ toast('\'기본\' 그림은 꼭 넣어 주세요.','err'); return; }
+  if(!hexOk(d.main)||!hexOk(d.bg)){ toast('색 코드는 #FF8A3D 같은 6자리로 적어 주세요.','err'); return; }
+  var id='sk_'+Date.now().toString(36), ts=Date.now(), moods=MOODS.map(function(m){ return m[0]; }).filter(function(m){ return d.images[m]; }), images={}, n=0, chain=Promise.resolve();
+  busy('그림 올리는 중… (0/'+moods.length+')');
+  moods.forEach(function(m){ chain=chain.then(function(){ var p='skins/'+id+'/'+m+'-'+ts+'.png';
+    return putFile(p,d.images[m].split(',')[1],'스킨 그림 올리기: '+d.name+' '+m).then(function(){ images[m]=p; previews[p]=d.images[m]; n++; busy('그림 올리는 중… ('+n+'/'+moods.length+')'); }); }); });
+  chain.then(function(){ var greet=d.greet.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    cfg.skins.push({id:id,name:d.name.trim(),age:d.age.trim(),colors:{primary:d.main.toUpperCase(),bg:d.bg.toUpperCase()},images:images,greet:greet}); busy('설정 저장하는 중…'); return saveCfg('스킨 추가: '+d.name.trim()); })
+  .then(function(){ busy(null); draft=null; renderSkins(); renderKids(); toast('스킨을 올렸어요! ② 아이 설정에서 이 스킨을 고르고 \'아이패드로 보내기\'를 눌러 주세요.','ok'); })
+  .catch(function(e){ busy(null); toast(errMsg(e),'err'); }); }
+function deleteSkin(id){ var s=cfg.skins.filter(function(x){ return x.id===id; })[0]; if(!s) return; busy('스킨 지우는 중…');
+  cfg.skins=cfg.skins.filter(function(x){ return x.id!==id; }); cfg.kids.forEach(function(k){ if(k.skin===id) k.skin='mongle'; });
+  saveCfg('스킨 삭제: '+s.name).then(function(){ return getFile('skins/'+id); }).then(function(list){ var chain=Promise.resolve(); if(Array.isArray(list)) list.forEach(function(f){ chain=chain.then(function(){ return delFile(f.path,f.sha,'스킨 그림 지우기'); }); }); return chain; })
+  .then(function(){ busy(null); renderSkins(); renderKids(); toast('스킨을 지웠어요.','ok'); })
+  .catch(function(e){ busy(null); renderSkins(); renderKids(); toast(errMsg(e),'err'); }); }
+function ytId(s){ s=String(s||'').trim(); if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s; var m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+
+/* 이벤트 */
+$('connectBtn').onclick=function(){ connect(false); };
+$('forgetBtn').onclick=function(){ delete conn.token; storeConn(); connected=false; cfg=null; renderConn(); toast('이 PC에 저장된 토큰을 지웠어요.','info'); };
+$('sendBtn').onclick=send;
+$('addKidBtn').onclick=function(){ if(cfg.kids.length<4){ cfg.kids.push({age:5,skin:'mongle'}); renderKids(); touch(); } };
+$('daily').onchange=function(){ cfg.settings.dailyMinutes=+this.value; touch(); };
+$('tStart').onchange=function(){ if(this.value){ cfg.settings.allowStart=this.value.slice(0,5); touch(); } };
+$('tEnd').onchange=function(){ if(this.value){ cfg.settings.allowEnd=this.value.slice(0,5); touch(); } };
+$('vAddBtn').onclick=function(){ var id=ytId($('vUrl').value); if(!id){ toast('유튜브 주소를 확인해 주세요.','err'); return; }
+  if(cfg.videos.some(function(v){ return v.id===id; })){ toast('이미 있는 영상이에요.','err'); return; }
+  cfg.videos.push({id:id,title:$('vTitle').value.trim()||'영상 '+(cfg.videos.length+1)}); $('vUrl').value=''; $('vTitle').value=''; renderVideos(); touch(); };
+$('pinResetBtn').onclick=function(){ if(confirmKey!=='pin'){ confirmKey='pin'; this.textContent='한 번 더 누르면 초기화해요'; return; } confirmKey=null; this.textContent='아이패드 비밀번호 0000으로 초기화';
+  cfg.pinReset=Date.now(); busy('보내는 중…'); saveCfg('아이패드 비밀번호 초기화').then(function(){ busy(null); toast('보냈어요. 아이패드 앱이 다음에 설정을 받으면 비밀번호가 0000이 돼요.','ok'); }).catch(function(e){ busy(null); toast(errMsg(e),'err'); }); };
+document.addEventListener('change',function(e){ var t=e.target;
+  if(t.hasAttribute('data-k')){ var k=cfg.kids[+t.getAttribute('data-i')]; if(t.getAttribute('data-k')==='age') k.age=+t.value; else k.skin=t.value; touch(); renderSkins(); return; }
+  if(t.hasAttribute('data-mood')&&t.files&&t.files[0]){ var m=t.getAttribute('data-mood'); readImage(t.files[0],640,function(u){ if(!u){ toast('그림을 읽지 못했어요. PNG나 JPG로 다시 골라 주세요.','err'); return; } draft.images[m]=u; renderForm(); }); return; }
+  if(t.getAttribute('data-d')==='main'||t.getAttribute('data-d')==='bg'){ var v=t.value.trim(); if(v.charAt(0)!=='#') v='#'+v; if(hexOk(v)){ draft[t.getAttribute('data-d')]=v.toUpperCase(); renderForm(); } else toast('#FF8A3D 같은 6자리 색 코드를 적어 주세요.','err'); } });
+document.addEventListener('input',function(e){ var t=e.target, k=t.getAttribute&&t.getAttribute('data-d'); if(draft&&(k==='name'||k==='age'||k==='greet')) draft[k]=t.value; });
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-act]'); if(!b||window.__busy) return; var a=b.getAttribute('data-act'), i=+b.getAttribute('data-i');
+  if(a!=='v-del'&&a!=='skin-del') confirmKey=confirmKey==='pin'?'pin':null;
+  if(a==='kid-del'){ cfg.kids.splice(i,1); renderKids(); renderSkins(); touch(); }
+  else if(a==='v-up'&&i>0){ var v=cfg.videos.splice(i,1)[0]; cfg.videos.splice(i-1,0,v); renderVideos(); touch(); }
+  else if(a==='v-del'){ if(confirmKey!=='v'+i){ confirmKey='v'+i; renderVideos(); return; } confirmKey=null; cfg.videos.splice(i,1); renderVideos(); touch(); }
+  else if(a==='skin-new'){ draft={name:'',age:'',main:'#FF9F43',bg:'#FFF4D6',images:{},greet:''}; renderForm(); }
+  else if(a==='skin-cancel'){ draft=null; renderForm(); }
+  else if(a==='d-main'){ draft.main=b.getAttribute('data-c'); renderForm(); }
+  else if(a==='d-bg'){ draft.bg=b.getAttribute('data-c'); renderForm(); }
+  else if(a==='skin-up') uploadSkin();
+  else if(a==='skin-del'){ var id=b.getAttribute('data-id'); if(confirmKey!=='s'+id){ confirmKey='s'+id; renderSkins(); return; } confirmKey=null; deleteSkin(id); } });
+window.addEventListener('beforeunload',function(e){ if(dirty&&connected){ e.preventDefault(); e.returnValue=''; } });
+
+renderConn(); if(conn.token) connect(true);
+})();
+</script>
+</body>
+</html>
