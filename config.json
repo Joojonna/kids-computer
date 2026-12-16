@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-16T23:50:09+09:00",
+  "version": 4,
+  "updated": "2026-12-16T23:52:49+09:00",
   "settings": {
     "dailyMinutes": 30,
     "allowStart": "08:00",
@@ -9,14 +9,31 @@
   "kids": [
     {
       "age": 7,
-      "skin": "beepo"
+      "skin": "sk_mxq8w5tf"
     },
     {
       "age": 4,
-      "skin": "mongle"
+      "skin": "sk_mxq8ylqw"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "id": "arh0vPxGl3E",
+      "title": "생물도감 : 거대장어!"
+    },
+    {
+      "id": "KL8cq3pL_Mw",
+      "title": "생물도감 : 뜰채로 잡은 열대어!"
+    },
+    {
+      "id": "Bn7hq1x_V6U",
+      "title": "생물도감 : 무인도에서 해루질!"
+    },
+    {
+      "id": "LVZY9MSgkmA",
+      "title": "생물도감 : 쿠알라룸푸르 동물원!"
+    }
+  ],
   "skins": [
     {
       "id": "sk_mxq8w5tf",
