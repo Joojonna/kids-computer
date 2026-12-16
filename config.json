@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-16T23:48:15+09:00",
+  "version": 3,
+  "updated": "2026-12-16T23:50:09+09:00",
   "settings": {
     "dailyMinutes": 30,
     "allowStart": "08:00",
@@ -34,6 +34,24 @@
       },
       "greet": [
         "안녕 난 체이스야! 우준아 뭐하고 놀까?"
+      ]
+    },
+    {
+      "id": "sk_mxq8ylqw",
+      "name": "마셜",
+      "age": "3살",
+      "colors": {
+        "primary": "#FF6B6B",
+        "bg": "#F5EBDD"
+      },
+      "images": {
+        "idle": "skins/sk_mxq8ylqw/idle-1797432599192.png",
+        "happy": "skins/sk_mxq8ylqw/happy-1797432599192.png",
+        "oops": "skins/sk_mxq8ylqw/oops-1797432599192.png",
+        "sleep": "skins/sk_mxq8ylqw/sleep-1797432599192.png"
+      },
+      "greet": [
+        "안녕? 난 마셜이야! 우영아 뭐하고 놀까?"
       ]
     }
   ],
