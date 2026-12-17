@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updated": "2026-12-17T12:05:31+09:00",
+  "version": 6,
+  "updated": "2026-12-17T15:33:12+09:00",
   "settings": {
     "dailyMinutes": 60,
     "allowStart": "08:00",
@@ -14,7 +14,7 @@
   "kids": [
     {
       "age": 7,
-      "skin": "sk_mxqwwb3i",
+      "skin": "mongle",
       "math": 3,
       "mathAuto": true
     },
@@ -124,24 +124,6 @@
     }
   ],
   "skins": [
-    {
-      "id": "sk_mxqwwb3i",
-      "name": "체이스",
-      "age": "6살",
-      "colors": {
-        "primary": "#2F80ED",
-        "bg": "#E3F4FF"
-      },
-      "images": {
-        "idle": "skins/sk_mxqwwb3i/idle-1797472802862.png",
-        "happy": "skins/sk_mxqwwb3i/happy-1797472802862.png",
-        "oops": "skins/sk_mxqwwb3i/oops-1797472802862.png",
-        "sleep": "skins/sk_mxqwwb3i/sleep-1797472802862.png"
-      },
-      "greet": [
-        "{이름}아 안녕!? 우리 뭐하고 놀아볼까?"
-      ]
-    },
     {
       "id": "sk_mxqwxdh7",
       "name": "마셜",
