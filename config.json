@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-17T11:01:02+09:00",
+  "version": 4,
+  "updated": "2026-12-17T11:11:29+09:00",
   "settings": {
     "dailyMinutes": 30,
     "allowStart": "08:00",
@@ -14,18 +14,115 @@
   "kids": [
     {
       "age": 7,
-      "skin": "beepo",
+      "skin": "sk_mxqwwb3i",
       "math": 3,
       "mathAuto": true
     },
     {
       "age": 4,
-      "skin": "mongle",
+      "skin": "sk_mxqwxdh7",
       "math": 1,
       "mathAuto": true
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "id": "arh0vPxGl3E",
+      "title": "TV생물도감 : 괴물 장어의 폭식!",
+      "medals": [
+        "star",
+        "heart"
+      ]
+    },
+    {
+      "id": "hLzAsE1guwE",
+      "title": "TV생물도감 : 투구게를 잡았습니다!",
+      "medals": [
+        "flower",
+        "rocket"
+      ]
+    },
+    {
+      "id": "LVZY9MSgkmA",
+      "title": "TV생물도감 : 말레이시아 동물원!",
+      "medals": [
+        "crown",
+        "gem"
+      ]
+    },
+    {
+      "id": "KL8cq3pL_Mw",
+      "title": "TV생물도감 : 우리나라의 열대어!",
+      "medals": [
+        "rocket",
+        "rainbow"
+      ]
+    },
+    {
+      "id": "iyOr2Iasx2o",
+      "title": "퍼피구조대 : 소방관 경주 우승!",
+      "medals": [
+        "star",
+        "rocket"
+      ]
+    },
+    {
+      "id": "AzipJlGPm0I",
+      "title": "퍼피구조대 : 강아지들이 꿈을 꿔요!",
+      "medals": [
+        "heart",
+        "crown"
+      ]
+    },
+    {
+      "id": "xNVRO047JZ8",
+      "title": "퍼피구조대 : 자전거 모험들!",
+      "medals": [
+        "flower",
+        "dino"
+      ]
+    },
+    {
+      "id": "fZIh7p6Owqs",
+      "title": "퍼피구조대 : 멋진 추적 기술!",
+      "medals": [
+        "gem",
+        "rainbow"
+      ]
+    },
+    {
+      "id": "BKHSDmJUljU",
+      "title": "포켓몬스터 : 1세대 이름 맞추기!",
+      "medals": [
+        "dino",
+        "crown"
+      ]
+    },
+    {
+      "id": "nEXzI2SQAc4",
+      "title": "포켓몬스터 : 2세대 이름 맞추기!",
+      "medals": [
+        "dino",
+        "gem"
+      ]
+    },
+    {
+      "id": "O1xvx36UTBA",
+      "title": "포켓몬스터 : 3세대 이름 맞추기!",
+      "medals": [
+        "dino",
+        "rainbow"
+      ]
+    },
+    {
+      "id": "_WnQs3l8k_Q",
+      "title": "포켓몬스터 : 4세대 이름 맞추기!",
+      "medals": [
+        "dino",
+        "rocket"
+      ]
+    }
+  ],
   "skins": [
     {
       "id": "sk_mxqwwb3i",
