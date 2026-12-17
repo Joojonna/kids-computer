@@ -1,13 +1,13 @@
 {
-  "version": 1,
-  "updated": "2026-12-15T15:00:00+09:00",
+  "version": 2,
+  "updated": "2026-12-17T11:00:12+09:00",
   "settings": {
     "dailyMinutes": 30,
     "allowStart": "08:00",
     "allowEnd": "20:00",
     "rewards": {
       "perDraw": 3,
-      "dailyCap": 3,
+      "dailyCap": 1,
       "firstBonus": true
     }
   },
@@ -26,7 +26,26 @@
     }
   ],
   "videos": [],
-  "skins": [],
+  "skins": [
+    {
+      "id": "sk_mxqwwb3i",
+      "name": "체이스",
+      "age": "6살",
+      "colors": {
+        "primary": "#2F80ED",
+        "bg": "#E3F4FF"
+      },
+      "images": {
+        "idle": "skins/sk_mxqwwb3i/idle-1797472802862.png",
+        "happy": "skins/sk_mxqwwb3i/happy-1797472802862.png",
+        "oops": "skins/sk_mxqwwb3i/oops-1797472802862.png",
+        "sleep": "skins/sk_mxqwwb3i/sleep-1797472802862.png"
+      },
+      "greet": [
+        "{이름}아 안녕!? 우리 뭐하고 놀아볼까?"
+      ]
+    }
+  ],
   "pinReset": null,
   "thief": null
 }
