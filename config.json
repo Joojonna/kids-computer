@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "updated": "2026-12-17T15:36:20+09:00",
+  "version": 10,
+  "updated": "2026-12-17T15:40:02+09:00",
   "settings": {
     "dailyMinutes": 60,
     "allowStart": "08:00",
@@ -14,13 +14,13 @@
   "kids": [
     {
       "age": 7,
-      "skin": "mongle",
+      "skin": "sk_mxr6qeyb",
       "math": 3,
       "mathAuto": true
     },
     {
       "age": 4,
-      "skin": "mongle",
+      "skin": "sk_mxr6reqh",
       "math": 1,
       "mathAuto": true
     }
