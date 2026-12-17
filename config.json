@@ -1,8 +1,8 @@
 {
-  "version": 10,
-  "updated": "2026-12-17T15:40:02+09:00",
+  "version": 11,
+  "updated": "2026-12-17T19:18:43+09:00",
   "settings": {
-    "dailyMinutes": 60,
+    "dailyMinutes": 20,
     "allowStart": "08:00",
     "allowEnd": "20:00",
     "rewards": {
