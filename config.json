@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updated": "2026-12-17T15:35:33+09:00",
+  "version": 9,
+  "updated": "2026-12-17T15:36:20+09:00",
   "settings": {
     "dailyMinutes": 60,
     "allowStart": "08:00",
@@ -140,6 +140,24 @@
       },
       "greet": [
         "{이름}, 안녕! 오늘은 뭐하고 놀아볼까?"
+      ]
+    },
+    {
+      "id": "sk_mxr6reqh",
+      "name": "마셜",
+      "age": "3세",
+      "colors": {
+        "primary": "#F2A900",
+        "bg": "#FFF9DB"
+      },
+      "images": {
+        "idle": "skins/sk_mxr6reqh/idle-1797489370457.png",
+        "happy": "skins/sk_mxr6reqh/happy-1797489370457.png",
+        "oops": "skins/sk_mxr6reqh/oops-1797489370457.png",
+        "sleep": "skins/sk_mxr6reqh/sleep-1797489370457.png"
+      },
+      "greet": [
+        "{이름}, 안녕! 우리 뭐하고 놀까?"
       ]
     }
   ],
