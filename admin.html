@@ -74,6 +74,11 @@ main{max-width:1000px;margin:0 auto;padding:20px 20px 80px;display:flex;flex-dir
 ol.steps{padding-left:20px;font-size:14px;color:var(--quiet);margin-bottom:14px}
 ol.steps li{margin:2px 0}
 a{color:var(--accent)}
+.chkl{justify-content:flex-end}.chkl span{display:flex;align-items:center;gap:8px;height:44px;color:var(--ink);font-size:15px}.chkl input{width:20px;height:20px}
+.kid .chkl{min-width:200px}
+.vrow select{width:auto;min-width:120px;flex:none}
+.thief{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.thief .mood{width:150px}
 </style>
 
 <div class="bar"><div class="bar-in"><h1>우리아이 컴퓨터 관리 페이지</h1><span class="chip" id="connChip">연결 안 됨</span><span class="dirty-note" id="dirtyNote"></span><button class="send" id="sendBtn" disabled>아이패드로 보내기</button></div></div>
@@ -85,7 +90,7 @@ a{color:var(--accent)}
   <ol class="steps">
     <li>GitHub에서 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기</a>를 열어요.</li>
     <li>Repository access는 <b>Only select repositories</b>로 하고 이 앱의 저장소만 골라요.</li>
-    <li>Permissions의 Repository permissions에서 <b>Contents</b>를 <b>Read and write</b>로 바꾸고 토큰을 만들어 복사해요.</li>
+    <li>Permissions에서 <b>+ Add permissions</b>를 누르고 <b>Contents</b>를 골라 Access를 <b>Read and write</b>로 바꿔요. 토큰을 만들어 바로 복사해요.</li>
   </ol>
   <div class="row">
     <label>GitHub 아이디<input id="owner" autocomplete="off" spellcheck="false" placeholder="예: kimkb"></label>
@@ -97,21 +102,21 @@ a{color:var(--accent)}
 </section>
 
 <section class="card locked off" id="secKids"><h2>② 아이 설정</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
-  <p class="note">첫째, 둘째 순서대로 나이(한국 나이)와 캐릭터를 정해요. 아이 이름은 공개 저장소에 올라가지 않도록 아이패드 부모 모드에서만 넣어요.</p>
+  <p class="note">첫째, 둘째 순서대로 나이(한국 나이), 캐릭터, 숫자 놀이 시작 단계를 정해요. 단계를 바꿔서 보내면 아이패드에서도 그 단계부터 다시 시작해요. 아이 이름은 공개 저장소에 올라가지 않도록 아이패드 부모 모드에서만 넣어요.</p>
   <div id="kidsBox"></div><button class="btn light" id="addKidBtn" style="margin-top:12px">+ 아이 추가</button></section>
 
-<section class="card locked off" id="secTime"><h2>③ 놀이 시간</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
+<section class="card locked off" id="secTime"><h2>③ 놀이 시간과 보상</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
   <p class="note">하루에 놀 수 있는 시간과, 앱을 쓸 수 있는 시간대예요. 시작과 끝을 같게 하면 하루 종일 쓸 수 있어요.</p>
-  <div class="row"><label>하루 놀이 시간<select id="daily"></select></label><label>시작<input type="time" id="tStart"></label><label>끝<input type="time" id="tEnd"></label></div></section>
+  <div class="row"><label>하루 놀이 시간<select id="daily"></select></label><label>시작<input type="time" id="tStart"></label><label>끝<input type="time" id="tEnd"></label></div><p class="note" style="margin-top:18px">놀이를 끝내면 코인을 받고, 코인을 모아 메달을 뽑아요. 한 놀이에서 받는 코인은 하루에 정한 개수까지라서, 메달을 많이 모으려면 여러 놀이를 골고루 해야 해요. 그날 처음 하는 놀이는 코인을 하나 더 줘요.</p><div class="row"><label>메달 뽑기 1번에 필요한 코인<select id="rwDraw"></select></label><label>놀이 하나에서 하루에 받는 코인<select id="rwCap"></select></label><label class="chkl"><span><input type="checkbox" id="rwFirst"> 그날 처음 하는 놀이는 코인 하나 더</span></label></div></section>
 
 <section class="card locked off" id="secVideo"><h2>④ 영상 목록</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
-  <p class="note">유튜브 영상의 공유 주소를 붙여 넣어요. 여기 넣은 영상만 아이 화면에 보여요.</p>
+  <p class="note">유튜브 영상의 공유 주소를 붙여 넣어요. 여기 넣은 영상만 아이 화면에 보여요. 영상마다 메달 2개를 정해 두면, 아이가 그 메달을 모았을 때만 볼 수 있고 영상을 틀면 메달이 없어져요. 메달을 '메달 없음'으로 두면 메달 없이 볼 수 있어요.</p>
   <div class="row"><label>유튜브 주소<input id="vUrl" placeholder="https://youtu.be/..."></label><label>아이에게 보일 제목<input id="vTitle" maxlength="20" placeholder="예: 동물 노래"></label><button class="btn" id="vAddBtn">추가</button></div>
   <div id="vList" style="margin-top:12px"></div></section>
 
 <section class="card locked off" id="secSkin"><h2>⑤ 스킨(캐릭터)</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
   <p class="note">1024×1024 px, 배경이 투명한 PNG를 권장해요. 올리면 640 px로 줄여서 저장해요. 스킨을 올린 뒤 ② 아이 설정에서 그 스킨을 골라 주세요.</p>
-  <div class="skins" id="skinList"></div><div id="skinForm"></div></section>
+  <div class="skins" id="skinList"></div><div id="skinForm"></div><h3 style="margin:22px 0 4px;font-size:17px">코딩 놀이 도둑 그림</h3><p class="note">코딩 놀이에서 잡는 도둑 그림을 바꿀 수 있어요. 512×512 px, 배경이 투명한 PNG를 권장해요. 올리지 않으면 기본 도둑 그림이 나와요.</p><div id="thiefBox"></div></section>
 
 <section class="card locked off" id="secEtc"><h2>⑥ 기타</h2><div class="lock-msg">먼저 ①에서 GitHub에 연결해 주세요.</div>
   <p class="note">아이패드 부모 비밀번호를 잊었을 때 0000으로 되돌려요. 아이패드 앱이 다음에 설정을 받을 때 적용되니, 적용되면 바로 새 비밀번호로 바꿔 주세요.</p>
@@ -136,6 +141,11 @@ var MOODS=[['idle','기본','켜짐·메인 (꼭 필요)'],['happy','기쁨','�
 var MAINS=['#FF9F43','#FF6B6B','#E84A8A','#9B5DE5','#4D7CFE','#2F80ED','#14A3A3','#3DBE6B','#7CB518','#F2A900','#A0673A','#4A4A4A'];
 var BGS=['#FFF4D6','#FFE8E0','#FFE6F0','#F1E8FF','#E6EEFF','#E3F4FF','#DFF7F2','#E5F8E8','#F3F9DC','#FFF9DB','#F5EBDD','#F2F2F2'];
 var ORD=['첫째','둘째','셋째','넷째'];
+var MATH=[null,'물건 세기','그림 더하기','한 자리 더하기·빼기','두 자리 ± 한 자리 (받아올림 없음)','두 자리 ± 한 자리 (받아올림 있음)','두 자리 ± 두 자리','세 자리 더하기·빼기'];
+var MEDALS=[['star','별'],['heart','하트'],['flower','꽃'],['rocket','로켓'],['crown','왕관'],['gem','보석'],['dino','공룡'],['rainbow','무지개']];
+var AUTO_PAIRS=[['star','heart'],['flower','rocket'],['crown','gem'],['dino','rainbow'],['star','rocket'],['heart','crown'],['flower','dino'],['gem','rainbow']];
+var thiefDraft={};
+function defMath(age){ return age<=4?1:(age<=6?2:3); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function hexOk(h){ return /^#[0-9a-fA-F]{6}$/.test(h||''); }
 function b64(str){ return btoa(unescape(encodeURIComponent(str))); }
@@ -163,9 +173,11 @@ function errMsg(e){ var s=e&&e.status;
   if(!s) return '인터넷 연결을 확인해 주세요.'; return '문제가 생겼어요: '+(e.message||s); }
 
 /* 설정 */
-function defaultCfg(){ return {version:0,updated:'',settings:{dailyMinutes:30,allowStart:'08:00',allowEnd:'20:00'},kids:[{age:7,skin:'beepo'},{age:4,skin:'mongle'}],videos:[],skins:[],pinReset:null}; }
+function defaultCfg(){ return {version:0,updated:'',settings:{dailyMinutes:30,allowStart:'08:00',allowEnd:'20:00',rewards:{perDraw:3,dailyCap:3,firstBonus:true}},kids:[{age:7,skin:'beepo',math:3,mathAuto:true},{age:4,skin:'mongle',math:1,mathAuto:true}],videos:[],skins:[],thief:null,pinReset:null}; }
 function normalize(){ var d=defaultCfg(); if(!cfg||typeof cfg!=='object') cfg=d;
-  cfg.settings=Object.assign({},d.settings,cfg.settings||{}); if(!Array.isArray(cfg.kids)) cfg.kids=d.kids; if(!Array.isArray(cfg.videos)) cfg.videos=[]; if(!Array.isArray(cfg.skins)) cfg.skins=[]; if(cfg.pinReset===undefined) cfg.pinReset=null; }
+  cfg.settings=Object.assign({},d.settings,cfg.settings||{}); cfg.settings.rewards=Object.assign({},d.settings.rewards,cfg.settings.rewards||{}); if(!Array.isArray(cfg.kids)) cfg.kids=d.kids; if(!Array.isArray(cfg.videos)) cfg.videos=[]; if(!Array.isArray(cfg.skins)) cfg.skins=[]; if(cfg.pinReset===undefined) cfg.pinReset=null; if(cfg.thief===undefined) cfg.thief=null;
+  cfg.kids.forEach(function(k){ if(!(+k.math>=1&&+k.math<=7)) k.math=defMath(+k.age||5); if(typeof k.mathAuto!=='boolean') k.mathAuto=true; });
+  cfg.videos.forEach(function(v,i){ if(!Array.isArray(v.medals)) v.medals=AUTO_PAIRS[i%AUTO_PAIRS.length].slice(); }); }
 function touch(){ dirty=true; renderBar(); }
 function saveCfg(msg){ var next=JSON.parse(JSON.stringify(cfg)); next.version=(+cfg.version||0)+1; next.updated=isoNow();
   return putFile('config.json',b64(JSON.stringify(next,null,2)+'\n'),msg||'관리 페이지에서 설정 바꾸기').then(function(){ cfg=next; dirty=false; renderBar(); }); }
@@ -185,18 +197,31 @@ function renderKids(){ if(!cfg) return; var opts=allSkinOpts();
   $('kidsBox').innerHTML=cfg.kids.map(function(k,i){ var ages=''; for(var a=2;a<=10;a++) ages+='<option value="'+a+'"'+(+k.age===a?' selected':'')+'>'+a+'살</option>';
     return '<div class="kid"><b>'+ORD[i]+'</b><label>나이(한국 나이)<select data-k="age" data-i="'+i+'">'+ages+'</select></label><label>캐릭터<select data-k="skin" data-i="'+i+'">'+
       opts.map(function(o){ return '<option value="'+esc(o.id)+'"'+(o.id===k.skin?' selected':'')+'>'+esc(o.name)+'</option>'; }).join('')+'</select></label>'+
+      '<label>숫자 놀이 시작 단계<select data-k="math" data-i="'+i+'">'+MATH.map(function(m,st){ return st?'<option value="'+st+'"'+(st===+k.math?' selected':'')+'>'+st+'단계 · '+m+'</option>':''; }).join('')+'</select></label>'+
+      '<label class="chkl"><span><input type="checkbox" data-k="mauto" data-i="'+i+'"'+(k.mathAuto!==false?' checked':'')+'> 5문제 연속 정답이면 단계 올리기</span></label>'+
       (cfg.kids.length>1?'<button class="btn danger" data-act="kid-del" data-i="'+i+'">빼기</button>':'')+'</div>'; }).join('');
   $('addKidBtn').hidden=cfg.kids.length>=4; }
 function renderTime(){ if(!cfg) return; var s=cfg.settings, opts=[0,10,15,20,30,40,45,60,90,120];
   $('daily').innerHTML=opts.map(function(m){ return '<option value="'+m+'"'+(m===+s.dailyMinutes?' selected':'')+'>'+(m?m+'분':'제한 없음')+'</option>'; }).join('');
-  $('tStart').value=s.allowStart; $('tEnd').value=s.allowEnd; }
-function renderVideos(){ if(!cfg) return; $('vList').innerHTML=cfg.videos.length?cfg.videos.map(function(v,i){ return '<div class="vrow"><img alt="" src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg"><span>'+esc(v.title)+'</span><button class="btn light" data-act="v-up" data-i="'+i+'"'+(i?'':' disabled')+'>위로</button><button class="btn danger" data-act="v-del" data-i="'+i+'">'+(confirmKey==='v'+i?'한 번 더 누르면 삭제':'삭제')+'</button></div>'; }).join(''):'<p class="note">아직 영상이 없어요.</p>'; }
+  $('tStart').value=s.allowStart; $('tEnd').value=s.allowEnd; var rw=s.rewards||{};
+  $('rwDraw').innerHTML=[2,3,4,5].map(function(n){ return '<option value="'+n+'"'+(n===+rw.perDraw?' selected':'')+'>코인 '+n+'개</option>'; }).join('');
+  $('rwCap').innerHTML=[1,2,3,4,5,6,10].map(function(n){ return '<option value="'+n+'"'+(n===+rw.dailyCap?' selected':'')+'>'+n+'개까지</option>'; }).join('');
+  $('rwFirst').checked=rw.firstBonus!==false; }
+function renderVideos(){ if(!cfg) return; $('vList').innerHTML=cfg.videos.length?cfg.videos.map(function(v,i){ return '<div class="vrow"><img alt="" src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg"><span>'+esc(v.title)+'</span>'+[0,1].map(function(j){ var cur=(v.medals||[])[j]||''; return '<select data-vm="'+j+'" data-i="'+i+'" aria-label="메달 '+(j+1)+'"><option value="">메달 없음</option>'+MEDALS.map(function(m){ return '<option value="'+m[0]+'"'+(m[0]===cur?' selected':'')+'>'+m[1]+' 메달</option>'; }).join('')+'</select>'; }).join('')+'<button class="btn light" data-act="v-up" data-i="'+i+'"'+(i?'':' disabled')+'>위로</button><button class="btn danger" data-act="v-del" data-i="'+i+'">'+(confirmKey==='v'+i?'한 번 더 누르면 삭제':'삭제')+'</button></div>'; }).join(''):'<p class="note">아직 영상이 없어요.</p>'; }
 function renderSkins(){ if(!cfg) return;
   $('skinList').innerHTML=cfg.skins.length?cfg.skins.map(function(s){ var c=s.colors||{}, users=cfg.kids.map(function(k,i){ return k.skin===s.id?ORD[i]:null; }).filter(Boolean);
     return '<div class="skin" style="background:'+(hexOk(c.bg)?c.bg:'#fff')+'"><div class="pv"><img alt="" src="'+esc(imgSrc(s.images.idle))+'"></div><b>'+esc(s.name)+'</b><small>'+esc(s.age||'')+(users.length?' · '+users.join(', ')+' 사용 중':'')+'</small>'+
       '<div class="moods">'+['happy','oops','sleep'].map(function(m){ return s.images[m]?'<img alt="" src="'+esc(imgSrc(s.images[m]))+'">':''; }).join('')+'</div>'+
       '<button class="btn danger" data-act="skin-del" data-id="'+esc(s.id)+'">'+(confirmKey==='s'+s.id?'한 번 더 누르면 삭제':'삭제')+'</button></div>'; }).join(''):'<p class="note">아직 올린 스킨이 없어요. 기본 스킨(몽글이, 삐뽀)은 언제든 쓸 수 있어요.</p>';
-  renderForm(); }
+  renderForm(); renderThief(); }
+function renderThief(){ var b=$('thiefBox'); if(!b||!cfg) return; var t=cfg.thief||{}, labels=[['idle','평소','숨어 있는 모습'],['caught','잡힘','잡혔을 때']];
+  b.innerHTML='<div class="thief">'+labels.map(function(l){ var src=thiefDraft[l[0]]||(t[l[0]]?imgSrc(t[l[0]]):''); return '<label class="mood">'+(src?'<img alt="" src="'+esc(src)+'">':'<span class="plus">+</span>')+'<strong>'+l[1]+'</strong><small>'+l[2]+'</small><input type="file" accept="image/png,image/jpeg,image/webp" data-thief="'+l[0]+'"></label>'; }).join('')+
+    '<div class="row"><button class="btn" data-act="thief-up"'+(thiefDraft.idle||thiefDraft.caught?'':' disabled')+'>도둑 그림 올리기</button>'+(cfg.thief?'<button class="btn light" data-act="thief-reset">'+(confirmKey==='thief'?'한 번 더 누르면 기본 그림으로':'기본 그림으로 되돌리기')+'</button>':'<span class="note" style="margin:0">지금은 기본 도둑 그림을 써요.</span>')+'</div></div>'; }
+function uploadThief(){ var ts=Date.now(), dir='skins/thief-'+ts.toString(36), next={}, old=cfg.thief||{}, chain=Promise.resolve(), moods=['idle','caught'];
+  if(!thiefDraft.idle&&!old.idle){ toast('\'평소\' 그림은 꼭 넣어 주세요.','err'); return; } busy('도둑 그림 올리는 중…');
+  moods.forEach(function(m){ chain=chain.then(function(){ if(!thiefDraft[m]){ if(old[m]) next[m]=old[m]; return; } var p=dir+'/'+m+'.png'; return putFile(p,thiefDraft[m].split(',')[1],'도둑 그림 올리기: '+m).then(function(){ next[m]=p; previews[p]=thiefDraft[m]; }); }); });
+  chain.then(function(){ cfg.thief=next; busy('설정 저장하는 중…'); return saveCfg('도둑 그림 바꾸기'); }).then(function(){ busy(null); thiefDraft={}; renderThief(); toast('도둑 그림을 올렸어요! 아이패드에 바로 보내졌어요.','ok'); }).catch(function(e){ busy(null); toast(errMsg(e),'err'); }); }
+function resetThief(){ busy('기본 그림으로 되돌리는 중…'); cfg.thief=null; saveCfg('도둑 그림 기본으로').then(function(){ busy(null); renderThief(); toast('기본 도둑 그림으로 되돌렸어요.','ok'); }).catch(function(e){ busy(null); toast(errMsg(e),'err'); }); }
 function renderForm(){ var f=$('skinForm'); if(!draft){ f.innerHTML='<button class="btn" data-act="skin-new">+ 새 스킨 만들기</button>'; return; } var d=draft;
   f.innerHTML='<div class="form"><div class="row"><label>스킨 이름<input data-d="name" maxlength="12" value="'+esc(d.name)+'" placeholder="예: 콩콩이"></label><label>추천 나이<input data-d="age" maxlength="10" value="'+esc(d.age)+'" placeholder="예: 5~6살"></label></div>'+
     '<div><div class="note" style="margin-bottom:6px">메인색 (버튼, 강조)</div><div class="sw">'+MAINS.map(function(c){ return '<button style="background:'+c+'" class="'+(c===d.main?'on':'')+'" data-act="d-main" data-c="'+c+'" aria-label="'+c+'"></button>'; }).join('')+'<input data-d="main" value="'+esc(d.main)+'" maxlength="7" aria-label="메인색 HEX"></div></div>'+
@@ -243,22 +268,27 @@ function ytId(s){ s=String(s||'').trim(); if(/^[A-Za-z0-9_-]{11}$/.test(s)) retu
 $('connectBtn').onclick=function(){ connect(false); };
 $('forgetBtn').onclick=function(){ delete conn.token; storeConn(); connected=false; cfg=null; renderConn(); toast('이 PC에 저장된 토큰을 지웠어요.','info'); };
 $('sendBtn').onclick=send;
-$('addKidBtn').onclick=function(){ if(cfg.kids.length<4){ cfg.kids.push({age:5,skin:'mongle'}); renderKids(); touch(); } };
+$('addKidBtn').onclick=function(){ if(cfg.kids.length<4){ cfg.kids.push({age:5,skin:'mongle',math:2,mathAuto:true}); renderKids(); touch(); } };
 $('daily').onchange=function(){ cfg.settings.dailyMinutes=+this.value; touch(); };
 $('tStart').onchange=function(){ if(this.value){ cfg.settings.allowStart=this.value.slice(0,5); touch(); } };
 $('tEnd').onchange=function(){ if(this.value){ cfg.settings.allowEnd=this.value.slice(0,5); touch(); } };
+$('rwDraw').onchange=function(){ cfg.settings.rewards.perDraw=+this.value; touch(); };
+$('rwCap').onchange=function(){ cfg.settings.rewards.dailyCap=+this.value; touch(); };
+$('rwFirst').onchange=function(){ cfg.settings.rewards.firstBonus=this.checked; touch(); };
 $('vAddBtn').onclick=function(){ var id=ytId($('vUrl').value); if(!id){ toast('유튜브 주소를 확인해 주세요.','err'); return; }
   if(cfg.videos.some(function(v){ return v.id===id; })){ toast('이미 있는 영상이에요.','err'); return; }
-  cfg.videos.push({id:id,title:$('vTitle').value.trim()||'영상 '+(cfg.videos.length+1)}); $('vUrl').value=''; $('vTitle').value=''; renderVideos(); touch(); };
+  cfg.videos.push({id:id,title:$('vTitle').value.trim()||'영상 '+(cfg.videos.length+1),medals:AUTO_PAIRS[cfg.videos.length%AUTO_PAIRS.length].slice()}); $('vUrl').value=''; $('vTitle').value=''; renderVideos(); touch(); };
 $('pinResetBtn').onclick=function(){ if(confirmKey!=='pin'){ confirmKey='pin'; this.textContent='한 번 더 누르면 초기화해요'; return; } confirmKey=null; this.textContent='아이패드 비밀번호 0000으로 초기화';
   cfg.pinReset=Date.now(); busy('보내는 중…'); saveCfg('아이패드 비밀번호 초기화').then(function(){ busy(null); toast('보냈어요. 아이패드 앱이 다음에 설정을 받으면 비밀번호가 0000이 돼요.','ok'); }).catch(function(e){ busy(null); toast(errMsg(e),'err'); }); };
 document.addEventListener('change',function(e){ var t=e.target;
-  if(t.hasAttribute('data-k')){ var k=cfg.kids[+t.getAttribute('data-i')]; if(t.getAttribute('data-k')==='age') k.age=+t.value; else k.skin=t.value; touch(); renderSkins(); return; }
+  if(t.hasAttribute('data-k')){ var k=cfg.kids[+t.getAttribute('data-i')], kk=t.getAttribute('data-k'); if(kk==='age') k.age=+t.value; else if(kk==='math') k.math=+t.value; else if(kk==='mauto') k.mathAuto=t.checked; else k.skin=t.value; touch(); renderSkins(); return; }
+  if(t.hasAttribute('data-vm')){ var vv=cfg.videos[+t.getAttribute('data-i')], sels=document.querySelectorAll('select[data-vm][data-i="'+t.getAttribute('data-i')+'"]'), mm=[]; sels.forEach(function(x){ if(x.value) mm.push(x.value); }); vv.medals=mm; touch(); return; }
+  if(t.hasAttribute('data-thief')&&t.files&&t.files[0]){ var tm=t.getAttribute('data-thief'); readImage(t.files[0],512,function(u){ if(!u){ toast('그림을 읽지 못했어요. PNG나 JPG로 다시 골라 주세요.','err'); return; } thiefDraft[tm]=u; renderThief(); }); return; }
   if(t.hasAttribute('data-mood')&&t.files&&t.files[0]){ var m=t.getAttribute('data-mood'); readImage(t.files[0],640,function(u){ if(!u){ toast('그림을 읽지 못했어요. PNG나 JPG로 다시 골라 주세요.','err'); return; } draft.images[m]=u; renderForm(); }); return; }
   if(t.getAttribute('data-d')==='main'||t.getAttribute('data-d')==='bg'){ var v=t.value.trim(); if(v.charAt(0)!=='#') v='#'+v; if(hexOk(v)){ draft[t.getAttribute('data-d')]=v.toUpperCase(); renderForm(); } else toast('#FF8A3D 같은 6자리 색 코드를 적어 주세요.','err'); } });
 document.addEventListener('input',function(e){ var t=e.target, k=t.getAttribute&&t.getAttribute('data-d'); if(draft&&(k==='name'||k==='age'||k==='greet')) draft[k]=t.value; });
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-act]'); if(!b||window.__busy) return; var a=b.getAttribute('data-act'), i=+b.getAttribute('data-i');
-  if(a!=='v-del'&&a!=='skin-del') confirmKey=confirmKey==='pin'?'pin':null;
+  if(a!=='v-del'&&a!=='skin-del'&&a!=='thief-reset') confirmKey=confirmKey==='pin'?'pin':null;
   if(a==='kid-del'){ cfg.kids.splice(i,1); renderKids(); renderSkins(); touch(); }
   else if(a==='v-up'&&i>0){ var v=cfg.videos.splice(i,1)[0]; cfg.videos.splice(i-1,0,v); renderVideos(); touch(); }
   else if(a==='v-del'){ if(confirmKey!=='v'+i){ confirmKey='v'+i; renderVideos(); return; } confirmKey=null; cfg.videos.splice(i,1); renderVideos(); touch(); }
@@ -267,6 +297,8 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
   else if(a==='d-main'){ draft.main=b.getAttribute('data-c'); renderForm(); }
   else if(a==='d-bg'){ draft.bg=b.getAttribute('data-c'); renderForm(); }
   else if(a==='skin-up') uploadSkin();
+  else if(a==='thief-up') uploadThief();
+  else if(a==='thief-reset'){ if(confirmKey!=='thief'){ confirmKey='thief'; renderThief(); return; } confirmKey=null; resetThief(); }
   else if(a==='skin-del'){ var id=b.getAttribute('data-id'); if(confirmKey!=='s'+id){ confirmKey='s'+id; renderSkins(); return; } confirmKey=null; deleteSkin(id); } });
 window.addEventListener('beforeunload',function(e){ if(dirty&&connected){ e.preventDefault(); e.returnValue=''; } });
 
